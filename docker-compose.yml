@@ -1,0 +1,35 @@
+version: '3'
+
+services:
+
+  apache-site:
+    build: ./apache-site
+    container_name: apache-site
+    ports:
+      - "80:80"
+
+  nginx-site:
+    build: ./nginx-site
+    container_name: nginx-site
+    ports:
+      - "81:80"
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  node-exporter:
+    image: prom/node-exporter
+    container_name: node-exporter
+    ports:
+      - "9100:9100"
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
